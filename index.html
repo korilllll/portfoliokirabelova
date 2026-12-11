@@ -56,9 +56,9 @@
       <div class="scan-bar-bg"><div class="scan-bar-fill"></div></div>
     </div>
 
-    <div class="about-heading" style="left:573px;top:76px;opacity:0"></div>
+    <div class="about-heading"  style="left:573px;top:76px;opacity:0"></div>
     <div class="about-text-main" style="left:573px;top:120px;opacity:0"></div>
-    <div class="about-footer" style="left:573px;top:640px;opacity:0"></div>
+    <div class="about-footer"   style="left:573px;top:640px;opacity:0"></div>
   </section>
 
   <!-- ================= WORKS ================= -->
@@ -189,7 +189,7 @@ DESIGN-NOTES: все носители построены по единой се�
     <img class="poster" src="assets/f36-dogs1.png" alt="Постер «Выставка собак» — хочу домой" style="left:48px;top:820px;width:296.92px;height:371.15px">
     <img class="poster" src="assets/f36-dogs2.png" alt="Постер «Выставка собак» — возьми себе друга" style="left:347.36px;top:820px;width:296.92px;height:371.15px">
     <img class="poster" src="assets/f36-gravity.png" alt="Постер Gravity is optional" style="left:646.72px;top:820px;width:296.92px;height:371.15px">
-    <img class="poster" src="assets/cayenne-new.png" alt="Постер Porsche Cayenne GTS" style="left:946.08px;top:820px;width:296.92px;height:371.15px">
+    <img class="poster" src="assets/cayenne-new1.png" alt="Постер Porsche Cayenne GTS" style="left:946.08px;top:820px;width:296.92px;height:371.15px">
   </section>
 
   <!-- ================= PROJECT 4 — Айдентика игрового клуба ================= -->
@@ -281,15 +281,10 @@ DESIGN-NOTES: все носители построены по единой се�
 
   <!-- ================= CONTACTS (CTA-блок) ================= -->
   <section class="s" id="contacts">
-    <!-- Звёзды и крестики как везде -->
     <div class="pixel-stars-bg"></div>
-
-    <!-- Три больших статичных пиксельных крестика -->
     <span class="big-cross" style="left:80px;top:60px;font-size:120px">+</span>
     <span class="big-cross" style="left:900px;top:40px;font-size:90px">+</span>
     <span class="big-cross" style="left:1100px;top:120px;font-size:150px">+</span>
-
-    <!-- Контент -->
     <p class="contacts-ask">Обсудим наш проект?</p>
     <button class="contacts-cta" aria-label="Открыть контакты">КОНТАКТЫ</button>
   </section>
@@ -299,7 +294,7 @@ DESIGN-NOTES: все носители построены по единой се�
 <!-- Прогресс-бар скролла -->
 <div class="scroll-progress"></div>
 
-<!-- Кнопка связи (правый нижний угол) -->
+<!-- Кнопка связи -->
 <button class="contact-fab" aria-label="Связаться">
   <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
     <path d="M20 15.5c-1.2 0-2.4-.2-3.5-.6-.3-.1-.7-.1-1 .1l-2.2 2.2c-2.8-1.4-5.1-3.8-6.6-6.6l2.2-2.2c.3-.3.4-.7.2-1-.3-1.1-.5-2.3-.5-3.5 0-.6-.4-1-1-1H4c-.6 0-1 .4-1 1 0 9.4 7.6 17 17 17 .6 0 1-.4 1-1v-3.5c0-.6-.4-1-1-1z" fill="currentColor"/>
@@ -307,14 +302,26 @@ DESIGN-NOTES: все носители построены по единой се�
 </button>
 
 <!-- Всплывающий блок контактов -->
-<div class="contact-popup">
+<div class="contact-popup" role="dialog" aria-modal="true" aria-label="Контакты">
   <button class="contact-popup-close" aria-label="Закрыть">×</button>
   <h3>УСТАНОВИТЬ СВЯЗЬ</h3>
   <div class="contact-popup-list">
-    <div class="contact-popup-line" data-action="link" data-url="https://t.me/korilllll">TELEGRAM:  [<span>@korilllll</span>]</div>
-    <div class="contact-popup-line" data-action="link" data-url="https://vk.ru/korilllll">VK:        [<span>https://vk.ru/korilllll</span>]</div>
-    <div class="contact-popup-line" data-action="copy" data-value="l9226113115@yandex.ru">EMAIL:     [<span>l9226113115@yandex.ru</span>]</div>
-    <div class="contact-popup-line" data-action="copy" data-value="+79226113115">PHONE:     [<span>+79226113115</span>]</div>
+    <div class="contact-popup-line" data-action="link" data-url="https://t.me/korilllll">
+      <span class="cpl-label">TELEGRAM</span>
+      <span class="cpl-value">@korilllll</span>
+    </div>
+    <div class="contact-popup-line" data-action="link" data-url="https://vk.ru/korilllll">
+      <span class="cpl-label">VK</span>
+      <span class="cpl-value">vk.ru/korilllll</span>
+    </div>
+    <div class="contact-popup-line" data-action="copy" data-value="l9226113115@yandex.ru">
+      <span class="cpl-label">EMAIL</span>
+      <span class="cpl-value">l9226113115@yandex.ru</span>
+    </div>
+    <div class="contact-popup-line" data-action="copy" data-value="+79226113115">
+      <span class="cpl-label">PHONE</span>
+      <span class="cpl-value">+7 922 611 31 15</span>
+    </div>
   </div>
 </div>
 <div class="contact-popup-overlay"></div>
@@ -335,44 +342,34 @@ DESIGN-NOTES: все носители построены по единой се�
 
   function createCross(container, index) {
     const rect = container.getBoundingClientRect();
-    const w = rect.width || 1280;
+    const w = rect.width  || 1280;
     const h = rect.height || 400;
-
     const cross = document.createElement('div');
     cross.className = 'pixel-cross';
     cross.textContent = '+';
-
     const fromLeft = index % 2 === 0;
-    const sx = fromLeft ? Math.random() * w * 0.3 : w * 0.6 + Math.random() * w * 0.3;
-    const sy = Math.random() * h * 0.5;
-    const ex = fromLeft ? sx + 300 + Math.random() * 400 : sx - 300 - Math.random() * 400;
-    const ey = sy + 150 + Math.random() * 250;
+    const sx  = fromLeft ? Math.random() * w * 0.3 : w * 0.6 + Math.random() * w * 0.3;
+    const sy  = Math.random() * h * 0.5;
+    const ex  = fromLeft ? sx + 300 + Math.random() * 400 : sx - 300 - Math.random() * 400;
+    const ey  = sy + 150 + Math.random() * 250;
     const dur = 3 + Math.random() * 2;
     const del = 2 + Math.random() * 6 + index * 2.5;
-
     cross.style.left = sx + 'px';
     cross.style.top  = sy + 'px';
-
     crossCounter++;
     const id = 'shoot-' + crossCounter;
-    const kf = `@keyframes ${id}{
-      0%{left:${sx}px;top:${sy}px;opacity:0}
-      8%{opacity:1}85%{opacity:1}
-      100%{left:${ex}px;top:${ey}px;opacity:0}
-    }`;
+    const kf = `@keyframes ${id}{0%{left:${sx}px;top:${sy}px;opacity:0}8%{opacity:1}85%{opacity:1}100%{left:${ex}px;top:${ey}px;opacity:0}}`;
     const st = document.createElement('style');
     st.textContent = kf;
     document.head.appendChild(st);
-
     cross.style.animation = `${id} ${dur}s ease-in ${del}s infinite`;
     container.appendChild(cross);
   }
 
   function createPixelStars(container) {
-    const rect = container.getBoundingClientRect();
-    const w = rect.width  || 1280;
-    const h = rect.height || 400;
-
+    const rect  = container.getBoundingClientRect();
+    const w     = rect.width  || 1280;
+    const h     = rect.height || 400;
     const count = Math.max(3, Math.round(w * h / 25000));
     for (let i = 0; i < count; i++) {
       const star = document.createElement('div');
@@ -384,14 +381,13 @@ DESIGN-NOTES: все носители построены по единой се�
       star.style.animation = `twinkle-sharp ${dur}s step-end ${del}s infinite`;
       container.appendChild(star);
     }
-
     const crossCount = 2 + Math.floor(Math.random() * 2);
     for (let i = 0; i < crossCount; i++) createCross(container, i);
   }
 
   document.querySelectorAll('.pixel-stars-bg').forEach(createPixelStars);
 
-  // ========== ABOUT: СКАНИРОВАНИЕ ==========
+  // ========== ABOUT: СКАНИРОВАНИЕ (ускоренное) ==========
 
   const aboutSection  = document.getElementById('about');
   const scanLine      = aboutSection.querySelector('.scan-line');
@@ -409,136 +405,158 @@ DESIGN-NOTES: все носители построены по единой се�
     scanStarted = true;
 
     scanIndicator.style.opacity = '1';
-    scanLine.style.opacity = '1';
-    scanLine.style.transition = 'top 3s linear';
-    scanLine.style.top = '100%';
+    scanLine.style.opacity    = '1';
+    // Сканирование 1.8 сек (было 3)
+    scanLine.style.transition = 'top 1.8s linear';
+    scanLine.style.top        = '100%';
 
-    const steps = [0, 12, 31, 47, 68, 89, 100];
-    const stepTime = 3000 / (steps.length - 1);
+    const steps    = [0, 15, 35, 55, 75, 90, 100];
+    const stepTime = 1800 / (steps.length - 1);
     steps.forEach((val, i) => {
       setTimeout(() => {
-        scanPercent.textContent  = val;
-        scanBarFill.style.width  = val + '%';
+        scanPercent.textContent = val;
+        scanBarFill.style.width = val + '%';
       }, i * stepTime);
     });
 
     setTimeout(() => {
-      scanLine.style.transition = 'opacity 0.3s';
+      scanLine.style.transition = 'opacity 0.2s';
       scanLine.style.opacity    = '0';
       setTimeout(() => {
         scanText.innerHTML = 'СКАНИРОВАНИЕ ЗАВЕРШЕНО';
         setTimeout(() => {
-          scanIndicator.style.transition = 'opacity 0.5s';
+          scanIndicator.style.transition = 'opacity 0.3s';
           scanIndicator.style.opacity    = '0';
-          setTimeout(typeText, 500);
-        }, 1000);
-      }, 300);
-    }, 3000);
+          setTimeout(typeAllParallel, 300);
+        }, 600);
+      }, 200);
+    }, 1800);
   }
 
-  function typeText() {
+  // ========== ПАРАЛЛЕЛЬНАЯ ПЕЧАТЬ ВСЕХ БЛОКОВ ==========
+
+  function typeAllParallel() {
+    // Заголовок
     Object.assign(aboutHeading.style, {
       opacity:'1', fontFamily:'var(--f-mono)', fontWeight:'500',
       fontSize:'36px', color:'var(--pink)', lineHeight:'normal', whiteSpace:'pre'
     });
-    typeBlock(aboutHeading, '// РЕЗУЛЬТАТ СКАНИРОВАНИЯ', 5, () => {
-      Object.assign(aboutTextMain.style, {
-        opacity:'1', fontFamily:'var(--f-mono)', fontSize:'16px',
-        lineHeight:'normal', whiteSpace:'pre', color:'var(--white)'
-      });
-      const mainText = `
-ИМЯ:            [Кира Белова]
-РОЛЬ:           графический дизайнер
-ОБРАЗОВАНИЕ:    УрГАХУ, направление: графический дизайн (в процессе)
-БАЗА:           рисунок и творчество 10+ лет,
-                художественная школа
-ОПЫТ:           1 год: фриланс, проектная занятость, учебные проекты
 
-ИНСТРУМЕНТЫ:
-Figma[основной] <bar data-v="7"></bar>     ОСНОВНЫЕ НЕЙРОСЕТИ:
-Photoshop       <bar data-v="5"></bar>     Claude          <dot>●</dot> подключена
-Illustrator     <bar data-v="5"></bar>     Nano Banana     <dot>●</dot> подключена
-After Effects   <bar data-v="5"></bar>     GPT Image       <dot>●</dot> подключена
+    // Основной текст
+    Object.assign(aboutTextMain.style, {
+      opacity:'1', fontFamily:'var(--f-mono)', fontSize:'16px',
+      lineHeight:'normal', whiteSpace:'pre', color:'var(--white)'
+    });
 
-НАВЫКИ:
-айдентика и фирменный стиль
-упаковка
-реклама
-постеры, плакаты, визитки
-генерация и редактирование изображений (нейросети), вайбкодинг
-иллюстрация, каллиграфия
+    // Футер
+    Object.assign(aboutFooter.style, {
+      opacity:'1', fontFamily:'var(--f-mono)', fontSize:'16px',
+      lineHeight:'normal', whiteSpace:'pre', color:'var(--pink)'
+    });
 
-ЯЗЫКИ:          русский
-                английский — загрузка <lang>00</lang>%`;
+    // Абзацы — печатаются почти одновременно с мини-сдвигом 80 мс между группами
+    const paragraphs = [
+      { el: aboutHeading,  text: '// РЕЗУЛЬТАТ СКАНИРОВАНИЯ', delay: 0,   speed: 4 },
+      {
+        el: aboutTextMain,
+        text: `\nИМЯ:            [Кира Белова]\nРОЛЬ:           графический дизайнер\nОБРАЗОВАНИЕ:    УрГАХУ, направление: графический дизайн (в процессе)\nБАЗА:           рисунок и творчество 10+ лет,\n                художественная школа\nОПЫТ:           1 год: фриланс, проектная занятость, учебные проекты`,
+        delay: 80, speed: 3
+      },
+      {
+        el: aboutTextMain,
+        text: '\n\nИНСТРУМЕНТЫ:',
+        delay: 100, speed: 3, append: true
+      },
+      {
+        el: aboutTextMain,
+        isInstruments: true,
+        delay: 110, speed: 3, append: true
+      },
+      {
+        el: aboutTextMain,
+        text: '\n\nНАВЫКИ:\nайдентика и фирменный стиль\nупаковка\nреклама\nпостеры, плакаты, визитки\nгенерация и редактирование изображений (нейросети), вайбкодинг\nиллюстрация, каллиграфия',
+        delay: 120, speed: 3, append: true
+      },
+      {
+        el: aboutTextMain,
+        text: '\n\nЯЗЫКИ:          русский\n                английский — загрузка ',
+        delay: 130, speed: 3, append: true,
+        afterCallback: () => {
+          const sp = document.createElement('span');
+          sp.className = 'lang-percent';
+          sp.textContent = '00';
+          aboutTextMain.appendChild(sp);
+          aboutTextMain.appendChild(document.createTextNode('%'));
+          let v = 0;
+          const iv = setInterval(() => {
+            v += 4;
+            sp.textContent = String(Math.min(v, 40)).padStart(2, '0');
+            if (v >= 40) clearInterval(iv);
+          }, 15);
+        }
+      },
+      {
+        el: aboutFooter,
+        text: 'СОПРОВОЖДАЮЩИЙ ОБЪЕКТ: ПЁС [ЧАРЛИ]\nСТАТУС: ГЛАВНЫЙ МОТИВАТОР',
+        delay: 140, speed: 3
+      }
+    ];
 
-      typeBlockWithElements(aboutTextMain, mainText, 4, () => {
-        Object.assign(aboutFooter.style, {
-          opacity:'1', fontFamily:'var(--f-mono)', fontSize:'16px',
-          lineHeight:'normal', whiteSpace:'pre', color:'var(--pink)'
-        });
-        typeBlock(aboutFooter, 'СОПРОВОЖДАЮЩИЙ ОБЪЕКТ: ПЁС [ЧАРЛИ]\nСТАТУС: ГЛАВНЫЙ МОТИВАТОР', 5, null);
-      });
+    paragraphs.forEach(p => {
+      setTimeout(() => {
+        if (p.isInstruments) {
+          typeInstruments(p.el);
+          return;
+        }
+        if (!p.append) p.el.textContent = '';
+        typeBlock(p.el, p.text, p.speed, p.afterCallback || null, p.append);
+      }, p.delay);
     });
   }
 
-  function typeBlock(el, text, speed, cb) {
-    let i = 0;
-    (function type() {
-      if (i < text.length) { el.textContent += text[i++]; setTimeout(type, speed); }
-      else if (cb) cb();
-    })();
+  // Печатает блок инструментов со шкалами и точками
+  function typeInstruments(el) {
+    const lines = [
+      { text: '\nFigma[основной] ', barV: '7', neuro: 'ОСНОВНЫЕ НЕЙРОСЕТИ:' },
+      { text: '\nPhotoshop       ', barV: '5', neuro: 'Claude          ', dotAfter: true, neuroSuffix: ' подключена' },
+      { text: '\nIllustrator     ', barV: '5', neuro: 'Nano Banana     ', dotAfter: true, neuroSuffix: ' подключена' },
+      { text: '\nAfter Effects   ', barV: '5', neuro: 'GPT Image       ', dotAfter: true, neuroSuffix: ' подключена' },
+    ];
+
+    // Рендерим все строки сразу с анимацией
+    lines.forEach((line, i) => {
+      setTimeout(() => {
+        el.appendChild(document.createTextNode(line.text));
+
+        const bar = document.createElement('span');
+        bar.className = 'bar';
+        bar.style.cssText = '--v:' + line.barV;
+        bar.innerHTML = '<span class="bar-fill"></span>';
+        el.appendChild(bar);
+        setTimeout(() => bar.classList.add('filled'), 50);
+
+        el.appendChild(document.createTextNode('     ' + line.neuro));
+
+        if (line.dotAfter) {
+          const dot = document.createElement('span');
+          dot.className = 'dot';
+          dot.textContent = '●';
+          el.appendChild(dot);
+          setTimeout(() => dot.classList.add('active'), 80);
+          el.appendChild(document.createTextNode(line.neuroSuffix));
+        }
+      }, i * 60);
+    });
   }
 
-  function typeBlockWithElements(el, text, speed, cb) {
-    const tmp = document.createElement('div');
-    tmp.innerHTML = text;
-    let plain = '';
-    const marks = [];
-    function extract(node) {
-      if (node.nodeType === Node.TEXT_NODE) { plain += node.textContent; }
-      else if (node.nodeName === 'BAR')  { marks.push({pos:plain.length,type:'bar',v:node.getAttribute('data-v')}); plain += '          '; }
-      else if (node.nodeName === 'DOT')  { marks.push({pos:plain.length,type:'dot'}); plain += '●'; }
-      else if (node.nodeName === 'LANG') { marks.push({pos:plain.length,type:'lang'}); plain += '00'; }
-      else node.childNodes.forEach(extract);
-    }
-    extract(tmp);
-
+  function typeBlock(el, text, speed, cb, append) {
+    if (!append) el.textContent = '';
     let i = 0;
     (function type() {
-      if (i >= plain.length) { if (cb) cb(); return; }
-      const m = marks.find(x => x.pos === i);
-      if (m) {
-        if (m.type === 'bar') {
-          const sp = document.createElement('span');
-          sp.className = 'bar'; sp.style.cssText = '--v:' + m.v;
-          sp.innerHTML = '<span class="bar-fill"></span>';
-          el.appendChild(sp);
-          setTimeout(() => sp.classList.add('filled'), 50);
-          i += 10;
-        } else if (m.type === 'dot') {
-          const sp = document.createElement('span');
-          sp.className = 'dot'; sp.textContent = '●';
-          el.appendChild(sp);
-          setTimeout(() => sp.classList.add('active'), 50);
-          i++;
-        } else if (m.type === 'lang') {
-          const sp = document.createElement('span');
-          sp.className = 'lang-percent'; sp.textContent = '00';
-          el.appendChild(sp);
-          setTimeout(() => {
-            let v = 0;
-            const iv = setInterval(() => {
-              v += 4;
-              sp.textContent = String(Math.min(v,40)).padStart(2,'0');
-              if (v >= 40) clearInterval(iv);
-            }, 15);
-          }, 50);
-          i += 2;
-        }
-      } else {
-        el.appendChild(document.createTextNode(plain[i++]));
-      }
-      setTimeout(type, speed);
+      if (i < text.length) {
+        el.appendChild(document.createTextNode(text[i++]));
+        setTimeout(type, speed);
+      } else if (cb) cb();
     })();
   }
 
@@ -555,23 +573,42 @@ After Effects   <bar data-v="5"></bar>     GPT Image       <dot>●</dot> под
     window.addEventListener('scroll', checkScroll);
   }
 
-  // ========== TYPEWRITER ДЛЯ БОЛЬШИХ ТЕКСТОВ ==========
+  // ========== TYPEWRITER ДЛЯ БОЛЬШИХ ТЕКСТОВ (параллельный по абзацам) ==========
 
-  function typewriter(el) {
-    const speed = parseInt(el.dataset.speed) || 5;
-    const text = el.textContent;
-    el.textContent = ''; el.style.opacity = '1';
-    let i = 0;
-    (function type() {
-      if (i < text.length) { el.textContent += text[i++]; setTimeout(type, speed); }
-    })();
+  function typewriterParallel(el) {
+    const speed = parseInt(el.dataset.speed) || 4;
+    const fullText = el.textContent;
+    el.textContent = '';
+    el.style.opacity = '1';
+
+    // Делим на абзацы по двойному переносу
+    const paragraphs = fullText.split(/\n\n/);
+    let globalDelay = 0;
+
+    paragraphs.forEach((para, idx) => {
+      const delay = idx * 60; // 60 мс между абзацами
+      setTimeout(() => {
+        if (idx > 0) {
+          el.appendChild(document.createTextNode('\n\n'));
+        }
+        let i = 0;
+        const paraText = para;
+        (function type() {
+          if (i < paraText.length) {
+            el.appendChild(document.createTextNode(paraText[i++]));
+            setTimeout(type, speed);
+          }
+        })();
+      }, delay);
+      globalDelay = delay;
+    });
   }
 
   const twObs = new IntersectionObserver((entries) => {
     entries.forEach(e => {
       if (e.isIntersecting && !e.target.dataset.typed) {
         e.target.dataset.typed = 'true';
-        setTimeout(() => typewriter(e.target), 200);
+        setTimeout(() => typewriterParallel(e.target), 200);
       }
     });
   }, { threshold: 0.3 });
@@ -602,10 +639,11 @@ After Effects   <bar data-v="5"></bar>     GPT Image       <dot>●</dot> под
           window.open(value, '_blank');
         } else {
           navigator.clipboard.writeText(value).then(() => {
-            const orig = this.innerHTML;
-            this.innerHTML = 'СКОПИРОВАНО!';
-            this.style.color = 'var(--pink)';
-            setTimeout(() => { this.innerHTML = orig; this.style.color = ''; }, 1500);
+            const valEl = this.querySelector('.cpl-value');
+            const orig  = valEl.textContent;
+            valEl.textContent = 'СКОПИРОВАНО!';
+            this.style.color  = 'var(--pink)';
+            setTimeout(() => { valEl.textContent = orig; this.style.color = ''; }, 1500);
           });
         }
       });
@@ -619,13 +657,24 @@ After Effects   <bar data-v="5"></bar>     GPT Image       <dot>●</dot> под
   const overlay  = document.querySelector('.contact-popup-overlay');
   const closeBtn = document.querySelector('.contact-popup-close');
 
-  function openPopup()  { popup.classList.add('active');    overlay.classList.add('active');    document.body.style.overflow = 'hidden'; }
-  function closePopup() { popup.classList.remove('active'); overlay.classList.remove('active'); document.body.style.overflow = ''; }
+  function openPopup()  {
+    popup.classList.add('active');
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closePopup() {
+    popup.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
 
   fab.addEventListener('click', openPopup);
-  cta.addEventListener('click', openPopup);
+  if (cta) cta.addEventListener('click', openPopup);
   closeBtn.addEventListener('click', closePopup);
   overlay.addEventListener('click', closePopup);
+
+  // Закрытие по Escape
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePopup(); });
 
 })();
 </script>
